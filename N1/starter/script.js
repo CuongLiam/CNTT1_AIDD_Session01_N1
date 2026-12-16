@@ -32,7 +32,18 @@ function overdue(tasks, now) {
 //   Đầu ra:  mảng việc mới theo quy tắc của chị Linh (xem đề); list không bị đổi
 //            (cả thứ tự lẫn từng việc trong list).
 function sortByDue(list) {
-  throw new Error('Chưa làm: sortByDue');
+  return [...list].sort((a, b) => {
+    const doneDiff = Number(Boolean(a.done)) - Number(Boolean(b.done));
+    if (doneDiff !== 0) return doneDiff;
+
+    if (a.due === null && b.due === null) return 0;
+    if (a.due === null) return 1;
+    if (b.due === null) return -1;
+
+    if (a.due < b.due) return -1;
+    if (a.due > b.due) return 1;
+    return 0;
+  });
 }
 
 module.exports = { tasks, todayLocal, overdue, sortByDue };
